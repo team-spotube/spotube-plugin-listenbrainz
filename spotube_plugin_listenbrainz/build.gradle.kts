@@ -72,20 +72,18 @@ plugins {
     alias(libs.plugins.spotubeGradle)
 }
 
-val pluginVersionValue = "0.1.0"
-
 val listenbrainzLoginPageOutput = layout.buildDirectory.file("generated/listenbrainz-login/ListenbrainzLoginPage.kt")
 val generateListenbrainzLoginPage = tasks.register<GenerateListenbrainzLoginPage>("generateListenbrainzLoginPage") {
     htmlFile.set(layout.projectDirectory.file("src/commonMain/resources/listenbrainz-login.html"))
     cssFile.set(layout.projectDirectory.file("src/commonMain/resources/listenbrainz-login.css"))
     javascriptFile.set(layout.projectDirectory.file("src/commonMain/resources/listenbrainz-login.js"))
-    pluginVersion.set(pluginVersionValue)
+    pluginVersion.set(provider { spotubePlugin.version })
     outputFile.set(listenbrainzLoginPageOutput)
 }
 
 spotubePlugin {
     name = "ListenBrainz"
-    version = pluginVersionValue
+    version = "0.1.0"
     apiVersion = "0.2.0"
     description = "ListenBrainz scrobbling for Spotube"
     author = "Spotube Team"
