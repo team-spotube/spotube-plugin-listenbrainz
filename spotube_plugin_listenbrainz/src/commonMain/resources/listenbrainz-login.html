@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect ListenBrainz</title>
+  <!-- LISTENBRAINZ_CSS -->
+</head>
+<body>
+  <main class="card">
+    <div class="brand">ListenBrainz</div>
+    <h1>Connect your account</h1>
+    <p class="intro">Paste your User Token from <code>listenbrainz.org/settings</code> to scrobble your listening history.</p>
+    <form id="login-form">
+      <label for="userToken">User token</label>
+      <input
+        id="userToken"
+        name="userToken"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        required
+      >
+
+      <details id="advanced-options">
+        <summary>Custom server (optional)</summary>
+        <label for="apiBaseUrl">API base URL</label>
+        <input
+          id="apiBaseUrl"
+          name="apiBaseUrl"
+          type="url"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="https://api.listenbrainz.org"
+        >
+        <p class="hint">Leave blank for the official ListenBrainz server, or enter a self-hosted / compatible server URL (e.g. Maloja or Koito).</p>
+      </details>
+
+      <p id="error" class="error" role="alert" aria-live="polite"></p>
+      <button id="submit" type="submit">Connect ListenBrainz</button>
+    </form>
+    <p class="footnote">Your token is verified directly with the server over HTTPS and stored locally in Spotube.</p>
+  </main>
+  <!-- LISTENBRAINZ_JS -->
+</body>
+</html>
